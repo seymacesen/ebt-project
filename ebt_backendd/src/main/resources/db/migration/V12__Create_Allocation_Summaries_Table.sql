@@ -1,0 +1,21 @@
+CREATE TABLE allocation_summaries (
+    id BIGSERIAL PRIMARY KEY,
+    summary_date DATE NOT NULL,
+    company_id BIGINT NOT NULL REFERENCES companies(id),
+    total_requests INTEGER NOT NULL DEFAULT 0,
+    approved_requests INTEGER NOT NULL DEFAULT 0,
+    rejected_requests INTEGER NOT NULL DEFAULT 0,
+    error_requests INTEGER NOT NULL DEFAULT 0,
+    total_allocated_capacity DECIMAL(10,2) NOT NULL DEFAULT 0,
+    total_rejected_capacity DECIMAL(10,2) NOT NULL DEFAULT 0,
+    total_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+    total_discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+    final_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+    is_processed BOOLEAN NOT NULL DEFAULT FALSE,
+    processing_notes VARCHAR(1000),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_by VARCHAR(50),
+    updated_by VARCHAR(50),
+    CONSTRAINT uk_summary_date_company UNIQUE (summary_date, company_id)
+);

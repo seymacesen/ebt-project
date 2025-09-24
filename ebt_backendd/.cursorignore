@@ -1,0 +1,7 @@
+# Exclude build output and generated sources from analysis
+# Prevents false-positive lints in generated MapStruct files
+
+target/
+**/generated-sources/**
+**/*.class
+
